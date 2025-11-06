@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda UTADEO — Merch Oficial</title>
+  <meta name="description" content="Hoodies, camisetas, mugs, stickers digitales y peluches — Tienda Universidad Jorge Tadeo Lozano" />
+
+  <style>
+    /* ====== PALETA INSTITUCIONAL UTADEO ====== */
+    :root {
+      --bg: #ffffff;
+      --panel: #e7eef7;
+      --card: #f5f8fc;
+      --text: #002d72;
+      --muted: #4a5a7a;
+      --accent: #00a3e0;
+      --ok: #0078a0;
+      --warn: #c62828;
+      --info: #0056a3;
+      --border: #c2d4eb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header {
+      background: var(--panel);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 8px; color: var(--accent); font-size: 1.6rem;}
+    p { margin: 4px 0 0; color: var(--muted); }
+
+    .filtros { margin-top: 10px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    label { font-size:0.95rem; color:var(--text); }
+    select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    main { display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; }
+    @media (max-width:1000px){ main { grid-template-columns: 1fr; } }
+
+    /* Productos grid */
+    #productos {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:14px;
+    }
+
+    .producto {
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .producto:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
+    .producto img {
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:8px;
+      background:#eee;
+    }
+    .producto h3 { margin:10px 0 6px; font-size:1.05rem; color:var(--text); }
+    .producto p { margin:0 0 12px; color:var(--muted); }
+    .button {
+      background: var(--ok);
+      border: none;
+      color: #fff;
+      padding:10px;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:auto;
+    }
+
+    /* Carrito */
+    .carrito {
+      background: var(--panel);
+      padding:18px;
+      border-radius:12px;
+      position:sticky;
+      top:20px;
+      height: fit-content;
+    }
+    .carrito h2 { margin:0 0 8px; color:var(--accent); }
+    #lista-carrito { list-style:none; padding:0; margin:10px 0 0; max-height:360px; overflow:auto; }
+    #lista-carrito li {
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .qty { display:flex; align-items:center; gap:6px; }
+    .qty button { border:1px solid var(--border); background:transparent; color:var(--text); border-radius:6px; padding:4px 8px; cursor:pointer; }
+    .remove { background:var(--warn); color:#fff; border:none; border-radius:6px; padding:6px 8px; cursor:pointer; }
+
+    .totales p { margin:6px 0; color:var(--text); }
+    .totales .total { font-size:18px; font-weight:700; margin-top:6px; display:block; }
+    .acciones { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+    .vaciar { background:var(--warn); color:#fff; border:none; padding:10px 12px; border-radius:8px; cursor:pointer; }
+    .finalizar { background:var(--info); color:#fff; border:none; padding:10px 12px; border-radius:8px; cursor:pointer; }
+    .pago { margin-top:16px; background:var(--card); padding:12px; border-radius:10px; }
+
+    .hint { background:#eef7ff; border:1px dashed var(--border); padding:10px; border-radius:8px; color:var(--muted); margin-top:12px; }
+    footer { margin-top:18px; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <h1>Tienda UTADEO — Merch Oficial</h1>
+
+    <div class="filtros" role="region" aria-label="Filtros">
+      <label for="categoria">Filtrar por categoría:</label>
+      <select id="categoria" name="categoria" aria-label="Filtrar por categoría">
+        <option value="todos">Todos</option>
+        <option value="Hoodies">Hoodies</option>
+        <option value="Camisetas">Camisetas</option>
+        <option value="Mugs">Mugs</option>
+        <option value="Stickers digitales">Stickers digitales</option>
+        <option value="Peluches">Peluches</option>
+      </select>
+      <div style="flex:1"></div>
+      <small style="color:var(--muted)">Moneda: <strong>COP</strong></small>
+    </div>
+
+    <p>Hoodies, camisetas, mugs, stickers digitales y peluches oficiales UTADEO — envíos y pruebas simuladas.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="productos" aria-live="polite" aria-busy="false"></section>
+
+    <aside class="carrito" aria-label="Carrito de compras">
+      <h2>🛒 Carrito</h2>
+      <p><strong>Productos en carrito: <span id="cantidad-carrito">0</span></strong></p>
+      <ul id="lista-carrito"></ul>
+
+      <div class="totales" aria-live="polite">
+        <p>Subtotal: <strong id="subtotal-text">$0,00</strong></p>
+        <p>Descuento: <strong id="descuento-text">$0,00</strong></p>
+        <p>Impuestos: <strong id="impuestos-text">$0,00</strong></p>
+        <p class="total">Total: <strong id="total-text">$0,00</strong></p>
+      </div>
+
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar" type="button">🧼 Vaciar</button>
+        <button id="btn-finalizar" class="finalizar" type="button">✅ Finalizar</button>
+      </div>
+
+      <div class="pago">
+        <h3>💳 Método de pago</h3>
+        <div id="paypal-button-container" style="margin-top:10px; display:none;"></div>
+        <p class="hint">⚠️ PayPal sandbox: usa tu client-id si quieres probar integración real.</p>
+      </div>
+
+      <div style="margin-top:10px" class="hint">
+        Los datos se guardan en tu navegador (localStorage). La compra final es simulada.
+      </div>
+    </aside>
+  </main>
+
+  <!-- SDK PayPal (sandbox). Cambia "sb" por tu client-id de pruebas. -->
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP&components=buttons"></script>
+
+  <script>
+    /* =========================
+       CONFIGURACIÓN
+       ========================= */
+    const MONEDA = 'COP';
+    const LOCALE = 'es-CO';
+    const TAX_RATE = 0.00;   // ajusta si necesitas IVA (ej 0.19)
+    const DESCUENTO = 0.00;
+
+    /* =========================
+       DATASET (organizado según tu orden)
+       - 9 productos: 1 hoodie, 2 camisetas, 3 mugs, 2 stickers, 1 peluche
+       ========================= */
+    const productos = [
+      { id: 1, nombre: "Hoodie Azul UTADEO", precio: 79000, categoria: "Hoodies", img: "https://i.postimg.cc/N0dwZS5f/Whats-App-Image-2025-11-06-at-15-09-19.jpg" },
+
+      { id: 2, nombre: "Camiseta Azul Universidad", precio: 45000, categoria: "Camisetas", img: "https://i.postimg.cc/Xvs0tmp3/Whats-App-Image-2025-11-06-at-15-29-48.jpg" },
+      { id: 3, nombre: "Camiseta Blanca Logo Azul", precio: 42000, categoria: "Camisetas", img: "https://i.postimg.cc/LsxMGwnp/Whats-App-Image-2025-11-06-at-15-29-49.jpg" },
+
+      { id: 4, nombre: "Mug Azul UTADEO", precio: 28000, categoria: "Mugs", img: "https://i.postimg.cc/HL6CFRjR/Whats-App-Image-2025-11-06-at-15-29-49-1.jpg" },
+      { id: 5, nombre: "Mug Blanco Minimal", precio: 26000, categoria: "Mugs", img: "https://i.postimg.cc/pdst34yc/Whats-App-Image-2025-11-06-at-15-29-49-2.jpg" },
+      { id: 6, nombre: "Mug Edición Especial", precio: 30000, categoria: "Mugs", img: "https://i.postimg.cc/BvmGRktN/Whats-App-Image-2025-11-06-at-15-29-49-3.jpg" },
+
+      { id: 7, nombre: "Sticker Digital Logo UTADEO", precio: 8000, categoria: "Stickers digitales", img: "https://i.postimg.cc/7LKyjdbQ/Whats-App-Image-2025-11-06-at-15-29-49-4.jpg" },
+      { id: 8, nombre: "Sticker Digital Azul Marino", precio: 8000, categoria: "Stickers digitales", img: "https://i.postimg.cc/8CZVx9sy/Whats-App-Image-2025-11-06-at-15-29-50.jpg" },
+
+      { id: 9, nombre: "Peluche Mascota Tadeísta", precio: 65000, categoria: "Peluches", img: "https://i.postimg.cc/d0sYHwQ6/Whats-App-Image-2025-11-06-at-15-29-50-1.jpg" }
+    ];
+
+    /* =========================
+       ESTADO Y SELECTORES
+       ========================= */
+    let carrito = new Map();
+
+    const el = {
+      contProds: document.getElementById('productos'),
+      lista: document.getElementById('lista-carrito'),
+      subtotal: document.getElementById('subtotal-text'),
+      impuestos: document.getElementById('impuestos-text'),
+      descuento: document.getElementById('descuento-text'),
+      total: document.getElementById('total-text'),
+      cantidad: document.getElementById('cantidad-carrito'),
+      select: document.getElementById('categoria'),
+      btnVaciar: document.getElementById('btn-vaciar'),
+      btnFinal: document.getElementById('btn-finalizar'),
+      paypal: document.getElementById('paypal-button-container'),
+      hints: document.querySelector('.hint')
+    };
+
+    const money = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: MONEDA });
+
+    /* =========================
+       RENDER DE PRODUCTOS
+       ========================= */
+    function renderProductos(lista) {
+      el.contProds.setAttribute('aria-busy', 'true');
+      el.contProds.innerHTML = '';
+
+      if (!Array.isArray(lista) || lista.length === 0) {
+        el.contProds.innerHTML = '<div class="hint">👋 No hay productos en esta categoría.</div>';
+        el.contProds.setAttribute('aria-busy', 'false');
+        return;
+      }
+
+      lista.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'producto';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>Precio: <strong>${money.format(p.precio)}</strong></p>
+          <button class="button" data-add="${p.id}">Agregar al carrito</button>
+        `;
+        const img = card.querySelector('img');
+        img.addEventListener('error', () => {
+          img.src = 'https://via.placeholder.com/400x600?text=Imagen+no+disponible';
+          img.alt = p.nombre + ' (imagen no disponible)';
+        });
+        el.contProds.appendChild(card);
+      });
+
+      el.contProds.setAttribute('aria-busy', 'false');
+    }
+
+    /* =========================
+       FILTROS / PERSISTENCIA FILTRO
+       ========================= */
+    function filtrar() {
+      const sel = el.select.value;
+      const data = sel === 'todos' ? productos : productos.filter(p => p.categoria === sel);
+      renderProductos(data);
+      localStorage.setItem('filtro_categoria', sel);
+    }
+
+    function cargarFiltro() {
+      const f = localStorage.getItem('filtro_categoria');
+      if (f) el.select.value = f;
+    }
+
+    /* =========================
+       CARRITO, TOT
+
+       ========================= */
+    function persist() { localStorage.setItem('carrito', JSON.stringify(Array.from(carrito.entries()))); }
+    function load() {
+      const data = localStorage.getItem('carrito');
+      if (data) carrito = new Map(JSON.parse(data));
+    }
+
+    function totales() {
+      const subtotal = [...carrito.values()].reduce((a, i) => a + Number(i.precio || 0) * Number(i.cantidad || 0), 0);
+      const desc = Math.min(DESCUENTO, subtotal);
+      const base = subtotal - desc;
+      const impuestos = +(base * TAX_RATE).toFixed(2);
+      const total = +(base + impuestos).toFixed(2);
+      const cantidad = [...carrito.values()].reduce((a, i) => a + Number(i.cantidad || 0), 0);
+      return { subtotal, descuento: desc, impuestos, total, cantidad };
+    }
+
+    function pintarCarrito() {
+      el.lista.innerHTML = '';
+      carrito.forEach(it => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${it.nombre} — ${money.format(it.precio)} x ${it.cantidad}</span>
+          <div class="qty">
+            <button aria-label="Disminuir" data-dec="${it.id}">−</button>
+            <span>${it.cantidad}</span>
+            <button aria-label="Aumentar" data-inc="${it.id}">+</button>
+            <button class="remove" aria-label="Eliminar" data-del="${it.id}">❌</button>
+          </div>`;
+        el.lista.appendChild(li);
+      });
+
+      const { subtotal, descuento, impuestos, total, cantidad } = totales();
+      // mostrar con formato
+      el.subtotal.textContent = money.format(subtotal);
+      el.descuento.textContent = money.format(descuento);
+      el.impuestos.textContent = money.format(impuestos);
+      el.total.textContent = money.format(total);
+      el.cantidad.textContent = cantidad;
+
+      el.paypal.style.display = total > 0 ? 'block' : 'none';
+      renderPayPal(total);
+    }
+
+    function add(id) {
+      const p = productos.find(x => x.id === id);
+      if (!p) return alert('Producto no encontrado.');
+      const it = carrito.get(id);
+      if (it) it.cantidad++; else carrito.set(id, { ...p, cantidad: 1 });
+      persist(); pintarCarrito();
+    }
+    function dec(id) {
+      const it = carrito.get(id);
+      if (!it) return;
+      it.cantidad--;
+      if (it.cantidad <= 0) carrito.delete(id);
+      persist(); pintarCarrito();
+    }
+    function del(id) { carrito.delete(id); persist(); pintarCarrito(); }
+
+    /* =========================
+       PAYPAL (sandbox) — se renderiza solo si total > 0
+       ========================= */
+    let paypalRenderedTotal = null;
+    function renderPayPal(total) {
+      if (!window.paypal) return;
+      if (total <= 0) { paypalRenderedTotal = null; el.paypal.innerHTML = ''; return; }
+      if (paypalRenderedTotal === total && el.paypal.childElementCount > 0) return;
+
+      paypalRenderedTotal = total;
+      el.paypal.innerHTML = '';
+      paypal.Buttons({
+        style: { layout: 'vertical' },
+        createOrder: (data, actions) => actions.order.create({
+          purchase_units: [{ amount: { value: total.toFixed(2), currency_code: MONEDA } }]
+        }),
+        onApprove: (data, actions) => actions.order.capture().then(d => {
+          alert(`¡Gracias ${d?.payer?.name?.given_name || 'cliente'}! Pago aprobado (simulado).`);
+          carrito.clear(); persist(); pintarCarrito();
+        }),
+        onError: err => { console.error(err); alert('Error en el pago.'); }
+      }).render('#paypal-button-container');
+    }
+
+    /* =========================
+       EVENTOS
+       ========================= */
+    document.addEventListener('click', e => {
+      const addBtn = e.target.closest('[data-add]'); if (addBtn) add(+addBtn.dataset.add);
+      const incBtn = e.target.closest('[data-inc]'); if (incBtn) add(+incBtn.dataset.inc);
+      const decBtn = e.target.closest('[data-dec]'); if (decBtn) dec(+decBtn.dataset.dec);
+      const delBtn = e.target.closest('[data-del]'); if (delBtn) del(+delBtn.dataset.del);
+    });
+
+    el.select.addEventListener('change', filtrar);
+    el.btnVaciar.addEventListener('click', () => { if (confirm('¿Vaciar carrito?')) { carrito.clear(); persist(); pintarCarrito(); } });
+    el.btnFinal.addEventListener('click', () => {
+      if (carrito.size === 0) return alert('Carrito vacío.');
+      alert('Pedido confirmado (simulado).');
+      carrito.clear(); persist(); pintarCarrito();
+    });
+
+    /* =========================
+       INIT
+       ========================= */
+    (function init() {
+      cargarFiltro();
+      renderProductos(productos);
+      load();
+      pintarCarrito();
+      document.getElementById('main')?.focus({ preventScroll: true });
+    })();
+  </script>
+</body>
+</html>
